@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>نبرد اعداد مثبت و منفی</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&display=swap');
@@ -32,20 +32,26 @@ user-select: none;
 body {
 background-color: var(--bg-main);
 color: var(--text-main);
-min-height: 100vh;
+height: 100vh;
+height: 100dvh;
+max-height: 100dvh;
 display: flex;
 justify-content: center;
-align-items: center;
-overflow-x: hidden;
+align-items: stretch;
+overflow: hidden;
+padding-top: env(safe-area-inset-top, 0px);
+padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .app-container {
 width: 100%;
 max-width: 480px;
-min-height: 100vh;
+height: 100%;
+max-height: 100%;
 background-color: var(--bg-main);
 display: flex;
 flex-direction: column;
 position: relative;
+overflow: hidden;
 box-shadow: 0 0 30px rgba(0,0,0,0.6);
 }
 /* افکت‌های بصری و انیمیشن‌ها */
@@ -89,32 +95,35 @@ animation: confettiFall linear forwards;
 /* هدر مشترک */
 header {
 background-color: var(--bg-card);
-padding: 10px 14px;
+padding: 6px 10px;
 display: flex;
 justify-content: space-between;
 align-items: center;
-border-bottom: 2px solid var(--bg-card-light);
+border-bottom: 1.5px solid var(--bg-card-light);
 z-index: 10;
+flex-shrink: 0;
 }
 .header-title {
-font-size: 1rem;
+font-size: 0.86rem;
 font-weight: 800;
 color: #fff;
+white-space: nowrap;
 }
 .header-btns {
 display: flex;
-gap: 6px;
+gap: 4px;
 }
 .icon-btn {
 background: var(--bg-card-light);
 border: none;
 color: #fff;
-padding: 6px 10px;
-border-radius: 8px;
-font-size: 0.8rem;
+padding: 4px 7px;
+border-radius: 7px;
+font-size: 0.72rem;
 font-weight: 600;
 cursor: pointer;
 transition: 0.2s;
+white-space: nowrap;
 }
 .icon-btn:active {
 transform: scale(0.95);
@@ -122,65 +131,67 @@ transform: scale(0.95);
 /* نوار انتخاب حالت بازی (دو نفره / تک نفره با ربات) */
 .mode-bar {
 display: flex;
-gap: 8px;
-padding: 8px 12px 0;
+gap: 6px;
+padding: 5px 10px 0;
 background: #131c31;
+flex-shrink: 0;
 }
 .mode-btn {
 flex: 1;
 background: var(--bg-card);
 border: 1.5px solid var(--bg-card-light);
 color: var(--text-muted);
-padding: 7px 8px;
-border-radius: 10px;
-font-size: 0.82rem;
+padding: 4px 6px;
+border-radius: 8px;
+font-size: 0.75rem;
 font-weight: 700;
 cursor: pointer;
 transition: all 0.2s;
 display: flex;
 align-items: center;
 justify-content: center;
-gap: 5px;
+gap: 4px;
 }
 .mode-btn.active {
 background: rgba(99, 102, 241, 0.2);
 border-color: var(--accent);
 color: #fff;
-box-shadow: 0 0 10px rgba(99, 102, 241, 0.25);
+box-shadow: 0 0 8px rgba(99, 102, 241, 0.25);
 }
 .bot-thinking-badge {
 display: inline-block;
 background: rgba(59, 130, 246, 0.2);
 border: 1px solid var(--p2-color);
 color: #93c5fd;
-padding: 4px 10px;
-border-radius: 8px;
-font-size: 0.82rem;
-margin-top: 4px;
+padding: 3px 8px;
+border-radius: 7px;
+font-size: 0.76rem;
+margin-top: 2px;
 }
 .shield-badge {
 display: none;
-font-size: 0.7rem;
+font-size: 0.65rem;
 background: rgba(16, 185, 129, 0.22);
 border: 1px solid #10b981;
 color: #6ee7b7;
-padding: 1px 6px;
-border-radius: 6px;
+padding: 1px 5px;
+border-radius: 5px;
 font-weight: 700;
-margin-right: 4px;
+margin-right: 3px;
 }
 .shield-badge.active {
 display: inline-block;
 }
 .diff-bar {
 display: flex;
-gap: 6px;
-padding: 6px 12px 2px;
+gap: 5px;
+padding: 4px 10px 0;
 background: #131c31;
 align-items: center;
+flex-shrink: 0;
 }
 .diff-label {
-font-size: 0.76rem;
+font-size: 0.72rem;
 color: var(--text-muted);
 font-weight: 700;
 white-space: nowrap;
@@ -190,9 +201,9 @@ flex: 1;
 background: var(--bg-card);
 border: 1.5px solid var(--bg-card-light);
 color: var(--text-muted);
-padding: 5px 6px;
-border-radius: 8px;
-font-size: 0.76rem;
+padding: 3px 5px;
+border-radius: 7px;
+font-size: 0.72rem;
 font-weight: 700;
 cursor: pointer;
 transition: all 0.2s;
@@ -206,81 +217,89 @@ color: #a7f3d0;
 .players-bar {
 display: grid;
 grid-template-columns: 1fr 1fr;
-gap: 8px;
-padding: 8px 12px;
+gap: 6px;
+padding: 5px 10px;
 background: #131c31;
+flex-shrink: 0;
 }
 .player-card {
 background: var(--bg-card);
-border-radius: 12px;
-padding: 8px 10px;
+border-radius: 10px;
+padding: 5px 8px;
 display: flex;
 align-items: center;
 justify-content: space-between;
-border: 2px solid transparent;
+border: 1.5px solid transparent;
 transition: all 0.3s ease;
 opacity: 0.65;
 }
 .player-card.active {
 opacity: 1;
-transform: translateY(-1px);
 }
 .player-card.p1.active {
 border-color: var(--p1-color);
-box-shadow: 0 0 12px var(--p1-glow);
+box-shadow: 0 0 10px var(--p1-glow);
 }
 .player-card.p2.active {
 border-color: var(--p2-color);
-box-shadow: 0 0 12px var(--p2-glow);
+box-shadow: 0 0 10px var(--p2-glow);
 }
 .p-info {
 display: flex;
 align-items: center;
-gap: 8px;
+gap: 6px;
 }
 .p-dot {
-width: 16px;
-height: 16px;
+width: 12px;
+height: 12px;
 border-radius: 50%;
-border: 2px solid #fff;
+border: 1.5px solid #fff;
+flex-shrink: 0;
 }
 .p1 .p-dot { background: var(--p1-color); }
 .p2 .p-dot { background: var(--p2-color); }
 .p-name {
-font-size: 0.85rem;
+font-size: 0.76rem;
 font-weight: 700;
+line-height: 1.25;
 }
 .p-turn-badge {
-font-size: 0.68rem;
+font-size: 0.62rem;
 background: rgba(255,255,255,0.12);
-padding: 2px 6px;
-border-radius: 6px;
+padding: 1px 5px;
+border-radius: 5px;
 display: none;
 }
 .player-card.active .p-turn-badge {
 display: inline-block;
 }
 .p-pos {
-font-size: 1.05rem;
+font-size: 0.92rem;
 font-weight: 900;
 direction: ltr;
 background: var(--bg-main);
-padding: 3px 8px;
-border-radius: 8px;
-min-width: 44px;
+padding: 2px 6px;
+border-radius: 7px;
+min-width: 36px;
 text-align: center;
 }
 /* مدیریت دو صفحه */
 .screen {
 display: none;
 flex: 1;
+min-height: 0;
 flex-direction: column;
-padding: 12px;
-gap: 12px;
+padding: 6px 10px 8px;
+gap: 6px;
+overflow-y: auto;
 animation: fadeIn 0.25s ease;
 }
 .screen.active {
 display: flex;
+}
+#screen1 {
+overflow: hidden;
+justify-content: space-between;
 }
 @keyframes fadeIn {
 from { opacity: 0; transform: translateY(6px); }
@@ -289,53 +308,55 @@ to { opacity: 1; transform: translateY(0); }
 /* ================= صفحه اول: تاس و سوال ================= */
 .turn-banner {
 text-align: center;
-padding: 10px;
-border-radius: 12px;
+padding: 5px 8px;
+border-radius: 9px;
 font-weight: 800;
-font-size: 1rem;
+font-size: 0.84rem;
 background: var(--bg-card);
 border: 1px solid var(--bg-card-light);
+flex-shrink: 0;
 }
 .dice-section {
 background: var(--bg-card);
-border-radius: 16px;
-padding: 14px;
+border-radius: 12px;
+padding: 7px 10px;
 display: flex;
 flex-direction: column;
 align-items: center;
-gap: 12px;
+gap: 6px;
 border: 1px solid var(--bg-card-light);
+flex-shrink: 0;
 }
 .dice-pair {
 display: flex;
 justify-content: center;
-gap: 24px;
+gap: 20px;
 width: 100%;
 }
 .dice-box {
 display: flex;
 flex-direction: column;
 align-items: center;
-gap: 6px;
+gap: 3px;
 }
 .dice-label {
-font-size: 0.8rem;
+font-size: 0.7rem;
 font-weight: 700;
 }
 .dice-label.pos { color: var(--pos-color); }
 .dice-label.neg { color: var(--neg-color); }
 .die {
-width: 68px;
-height: 68px;
-border-radius: 16px;
+width: 48px;
+height: 48px;
+border-radius: 12px;
 display: flex;
 justify-content: center;
 align-items: center;
-font-size: 1.8rem;
+font-size: 1.4rem;
 font-weight: 900;
 direction: ltr;
 color: #fff;
-box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+box-shadow: 0 4px 10px rgba(0,0,0,0.4);
 transition: transform 0.2s;
 }
 .die.pos-die {
@@ -358,16 +379,17 @@ animation: shake 0.35s infinite;
 }
 .primary-btn {
 width: 100%;
-padding: 13px;
+padding: 9px 10px;
 border: none;
-border-radius: 12px;
-font-size: 1.05rem;
+border-radius: 10px;
+font-size: 0.92rem;
 font-weight: 800;
 color: #fff;
 background: linear-gradient(135deg, #6366f1, #4f46e5);
 cursor: pointer;
-box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+box-shadow: 0 3px 10px rgba(99, 102, 241, 0.4);
 transition: 0.2s;
+flex-shrink: 0;
 }
 .primary-btn:disabled {
 opacity: 0.45;
@@ -380,26 +402,28 @@ transform: scale(0.98);
 /* بخش سوال و چیدمان دقیق مورد تایید کاربر */
 .question-section {
 background: var(--bg-card);
-border-radius: 16px;
-padding: 14px;
+border-radius: 12px;
+padding: 8px 10px;
 display: flex;
 flex-direction: column;
-gap: 12px;
+gap: 6px;
 border: 1px solid var(--bg-card-light);
+flex-shrink: 0;
 }
 .question-header {
 display: flex;
 justify-content: space-between;
 align-items: center;
-font-size: 0.8rem;
+font-size: 0.74rem;
 color: var(--text-muted);
 }
 .op-badge {
 background: var(--bg-card-light);
 color: #fff;
-padding: 2px 8px;
+padding: 2px 7px;
 border-radius: 6px;
 font-weight: 700;
+font-size: 0.72rem;
 }
 .math-equation-row {
 display: flex;
@@ -407,42 +431,42 @@ flex-direction: row;
 direction: ltr;
 justify-content: center;
 align-items: center;
-gap: 10px;
+gap: 8px;
 background: var(--bg-main);
-padding: 14px 10px;
-border-radius: 12px;
-border: 2px solid var(--bg-card-light);
-min-height: 72px;
+padding: 8px 8px;
+border-radius: 10px;
+border: 1.5px solid var(--bg-card-light);
+min-height: 50px;
 }
 .math-token {
-font-size: 1.55rem;
+font-size: 1.32rem;
 font-weight: 900;
 direction: ltr;
 unicode-bidi: isolate;
 color: #fff;
 }
 .math-op {
-font-size: 1.65rem;
+font-size: 1.4rem;
 font-weight: 900;
 color: #38bdf8;
 direction: ltr;
 unicode-bidi: isolate;
 }
 .answer-box {
-min-width: 82px;
-height: 48px;
+min-width: 70px;
+height: 38px;
 background: var(--bg-card);
 border: 2px dashed #64748b;
-border-radius: 10px;
+border-radius: 8px;
 display: flex;
 justify-content: center;
 align-items: center;
-font-size: 1.5rem;
+font-size: 1.3rem;
 font-weight: 900;
 direction: ltr;
 unicode-bidi: isolate;
 color: #fff;
-padding: 0 8px;
+padding: 0 6px;
 transition: all 0.2s;
 }
 .answer-box.focused {
@@ -460,10 +484,11 @@ border: 2px solid var(--neg-color);
 color: #fb7185;
 }
 .feedback-banner {
-padding: 10px;
-border-radius: 10px;
+padding: 6px 8px;
+border-radius: 8px;
 text-align: center;
-font-size: 0.9rem;
+font-size: 0.78rem;
+line-height: 1.45;
 font-weight: 700;
 display: none;
 }
@@ -481,29 +506,29 @@ color: #fda4af;
 }
 .solution-btn {
 display: none;
-margin: 8px auto 0;
+margin: 0;
 background: linear-gradient(135deg, #f59e0b, #d97706);
 color: #fff;
 border: none;
-border-radius: 10px;
-padding: 8px 14px;
-font-size: 0.86rem;
+border-radius: 8px;
+padding: 5px 10px;
+font-size: 0.78rem;
 font-weight: 800;
 cursor: pointer;
-box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
 transition: transform 0.15s ease, opacity 0.2s ease;
 }
 .solution-btn.visible {
 display: inline-flex;
 align-items: center;
-gap: 6px;
+gap: 5px;
 }
 .wrong-actions-row {
 display: none;
 flex-wrap: wrap;
 justify-content: center;
-gap: 8px;
-margin-top: 6px;
+gap: 6px;
+margin-top: 2px;
 }
 .wrong-actions-row.visible {
 display: flex;
@@ -512,12 +537,12 @@ display: flex;
 background: linear-gradient(135deg, #10b981, #059669);
 color: #fff;
 border: none;
-border-radius: 10px;
-padding: 8px 14px;
-font-size: 0.86rem;
+border-radius: 8px;
+padding: 5px 10px;
+font-size: 0.78rem;
 font-weight: 800;
 cursor: pointer;
-box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
+box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
 transition: transform 0.15s ease;
 }
 .move-after-wrong-btn:active {
@@ -587,19 +612,20 @@ color: #6ee7b7;
 .keypad {
 display: grid;
 grid-template-columns: repeat(4, 1fr);
-gap: 8px;
+gap: 5px;
 margin-top: auto;
+flex-shrink: 0;
 }
 .key-btn {
 background: var(--bg-card-light);
 border: none;
-border-radius: 10px;
-padding: 12px 0;
-font-size: 1.25rem;
+border-radius: 8px;
+padding: 8px 0;
+font-size: 1.08rem;
 font-weight: 800;
 color: #fff;
 cursor: pointer;
-box-shadow: 0 3px 0 #1e293b;
+box-shadow: 0 2px 0 #1e293b;
 transition: 0.1s;
 direction: ltr;
 }
@@ -613,16 +639,17 @@ cursor: not-allowed;
 }
 .key-btn.sign-btn {
 background: #0284c7;
-font-size: 1.35rem;
+font-size: 1.15rem;
 }
 .key-btn.del-btn {
 background: #be123c;
-font-size: 1rem;
+font-size: 0.84rem;
 }
 .key-btn.submit-btn {
 background: var(--pos-color);
 grid-column: span 2;
-font-size: 1.05rem;
+font-size: 0.92rem;
+padding: 9px 0;
 }
 /* حالت تمام‌صفحه‌تر تخته بازی با حذف بخش‌های علامت‌گذاری‌شده در نمایی نقشه/حرکت */
 .app-container.board-view-active header,
@@ -1056,6 +1083,17 @@ margin-bottom: 6px;
 <h2 id="winTitle" style="font-size:1.4rem;">🏆 تبریک!</h2>
 <p id="winDesc" style="font-size:1rem; line-height:1.6; color:#e2e8f0;"></p>
 <button class="primary-btn" id="btnPlayAgain">🔄 شروع بازی جدید</button>
+</div>
+</div>
+<!-- مودال تایید خروج از بازی -->
+<div class="modal-backdrop" id="exitModal" style="z-index: 90;">
+<div class="modal-card" style="text-align:center; max-width: 340px;">
+<h2 style="font-size:1.15rem;">🚪 خروج از بازی</h2>
+<p style="font-size:0.95rem; line-height:1.6; color:#e2e8f0;">آیا مطمئن هستید که می‌خواهید از بازی خارج شوید؟</p>
+<div style="display:flex; gap:10px; margin-top:4px;">
+<button class="primary-btn" id="btnConfirmExitYes" style="flex:1; background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: 0 3px 10px rgba(239,68,68,0.35);">بله، خروج</button>
+<button class="primary-btn" id="btnConfirmExitNo" style="flex:1; background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 3px 10px rgba(16,185,129,0.35);">خیر، ادامه بازی</button>
+</div>
 </div>
 </div>
 <script>
@@ -2220,360 +2258,4 @@ SFX.win();
 launchBoardFireworks(2600);
 launchConfetti(55);
 const name = playerNum === 1
-? (state.gameMode === 'BOT' ? 'شما (مهره قرمز)' : 'بازیکن ۱ (مهره قرمز)')
-: (state.gameMode === 'BOT' ? 'ربات هوشمند (مهره آبی)' : 'بازیکن ۲ (مهره آبی)');
-document.getElementById('winTitle').textContent = playerNum === 2 && state.gameMode === 'BOT'
-? `🤖 ${name} برنده شد!`
-: `🏆 ${name} برنده شد!`;
-document.getElementById('winDesc').textContent = `${name} زودتر از حریف به خانه هدف (+40) رسید و در نبرد اعداد مثبت و منفی پیروز شد!`;
-setTimeout(() => {
-if (state.phase === 'GAME_OVER') {
-winModal.classList.add('open');
-}
-}, 1450);
-}
-function resetGame() {
-clearBotTimers();
-stopBoardFireworks();
-state.currentPlayer = 1;
-state.shields = { 1: false, 2: false };
-state.shieldCells = generatePositiveShieldCells(6);
-state.opBag = [];
-winModal.classList.remove('open');
-buildBoard();
-placePlayersAtZero();
-prepareNewTurn();
-switchScreen(1);
-}
-document.querySelectorAll('.diff-btn').forEach(btn => {
-btn.addEventListener('click', () => {
-const nextDiff = btn.dataset.diff;
-if (!nextDiff || state.difficulty === nextDiff) return;
-state.difficulty = nextDiff;
-document.querySelectorAll('.diff-btn').forEach(b => b.classList.toggle('active', b.dataset.diff === nextDiff));
-resetGame();
-});
-});
-function setGameMode(mode) {
-if (state.gameMode === mode) return;
-state.gameMode = mode;
-btnModePvP.classList.toggle('active', mode === 'PVP');
-btnModeBot.classList.toggle('active', mode === 'BOT');
-resetGame();
-}
-btnModePvP.addEventListener('click', () => setGameMode('PVP'));
-btnModeBot.addEventListener('click', () => setGameMode('BOT'));
-btnToggleView.addEventListener('click', () => {
-if (screen1.classList.contains('active')) {
-state.isPreviewingBoard = true;
-boardStatus.textContent = 'نمای نقشه صفحه بازی (شروع از خانه 0)';
-btnNextTurn.disabled = false;
-btnNextTurn.textContent = '🔙 بازگشت به صفحه سؤال';
-switchScreen(2);
-} else {
-btnNextTurn.textContent = '➡️ ادامه و نوبت بازیکن بعدی';
-switchScreen(1);
-}
-});
-document.getElementById('btnHelp').addEventListener('click', () => helpModal.classList.add('open'));
-document.getElementById('btnCloseHelp').addEventListener('click', () => helpModal.classList.remove('open'));
-document.getElementById('btnReset').addEventListener('click', resetGame);
-document.getElementById('btnPlayAgain').addEventListener('click', resetGame);
-function placePlayersAtZero() {
-state.positions[1] = 0;
-state.positions[2] = 0;
-updateTokensPosition(false);
-setTimeout(() => updateTokensPosition(false), 30);
-updateHeaderAndTurnUI();
-}
-window.addEventListener('resize', () => {
-drawSnakesAndLadders();
-updateTokensPosition(false);
-});
-function fmtPlain(n) {
-return n > 0 ? `+${n}` : `${n}`;
-}
-
-function fmtBare(n) {
-return n > 0 ? `${n}` : `${n}`;
-}
-
-function buildSolutionGuide(q, userAns, correctAns) {
-const pDie = q.posVal !== undefined ? `+${q.posVal}` : '';
-const nDie = q.negVal !== undefined ? `${q.negVal}` : '';
-const diceInfo = (pDie && nDie)
-? `🎲 اعداد تاس‌های این نوبت: تاس مثبت <strong dir="ltr" style="color:#34d399;">${pDie}</strong> و تاس منفی <strong dir="ltr" style="color:#fb7185;">${nDie}</strong>`
-: '';
-
-const stages = [];
-let eqText = '';
-let tipText = '';
-
-if (q.type === 'HARD_CHAIN_SUB') {
-const { x, y, z } = q;
-const oppY = -y;
-const step1Res = x + oppY;
-eqText = `(${x}) − (${y}) − ${z}`;
-
-stages.push({
-title: 'مرحله اول: تبدیل تفریق عدد منفی به جمع',
-rule: 'قانون: تفریق عدد منفی، برابر با جمع همان عدد مثبت است.',
-math: `${x} + ${oppY} − ${z}`
-});
-
-stages.push({
-title: 'مرحله دوم: انجام محاسبات از چپ به راست',
-subSteps: [
-{ label: 'ابتدا:', math: `${x} + ${oppY} = ${step1Res}` },
-{ label: 'سپس:', math: `${step1Res} − ${z} = ${correctAns}` }
-]
-});
-
-tipText = 'نکته آموزشی: در جمع و تفریق، وقتی فقط جمع و تفریق داریم، عملیات را از چپ به راست انجام می‌دهیم.';
-} else if (q.type === 'HARD_MUL_ADD') {
-const { a, b, c, inner } = q;
-const cDisp = c >= 0 ? `+ ${c}` : `− ${Math.abs(c)}`;
-const cForm = c >= 0 ? `${c}` : `(${c})`;
-eqText = `(+${a}) × (${b}) + ${cForm}`;
-
-stages.push({
-title: 'مرحله اول: انجام ضرب (اولویت عملیات)',
-rule: 'قانون: ضرب دو عدد ناهم‌علامت (مثبت در منفی) همیشه منفی می‌شود.',
-math: `(+${a}) × (${b}) = ${inner}`
-});
-
-stages.push({
-title: 'مرحله دوم: جمع عدد به‌دست‌آمده با عدد سوم',
-subSteps: [
-{ label: 'جایگذاری در عبارت:', math: `${inner} + ${cForm}` },
-{ label: 'حاصل نهایی:', math: `${inner} ${cDisp} = ${correctAns}` }
-]
-});
-
-tipText = 'نکته آموزشی: در عبارت‌های ترکیبی، همیشه ابتدا ضرب و تقسیم را انجام می‌دهیم و سپس به سراغ جمع و تفریق می‌رویم.';
-} else if (q.type === 'HARD_SUB_ADD') {
-const { a, b, c } = q;
-const oppB = -b;
-const step1Res = a + oppB;
-const cForm = c >= 0 ? `${c}` : `(${c})`;
-const cDisp = c >= 0 ? `+ ${c}` : `− ${Math.abs(c)}`;
-eqText = `(+${a}) − (${b}) + ${cForm}`;
-
-stages.push({
-title: 'مرحله اول: تبدیل تفریق عدد منفی به جمع',
-rule: 'قانون: تفریق عدد منفی، برابر با جمع همان عدد مثبت است.',
-math: `${a} + ${oppB} + ${cForm}`
-});
-
-stages.push({
-title: 'مرحله دوم: انجام محاسبات از چپ به راست',
-subSteps: [
-{ label: 'ابتدا:', math: `${a} + ${oppB} = ${step1Res}` },
-{ label: 'سپس:', math: `${step1Res} ${cDisp} = ${correctAns}` }
-]
-});
-
-tipText = 'نکته آموزشی: ابتدا تفریق عدد منفی را به جمع تبدیل کنید و سپس از چپ به راست محاسبه را پیش ببرید.';
-} else if (q.type === 'HARD_UNKNOWN_ADD') {
-const { known, total } = q;
-const oppKnown = -known;
-eqText = `(${known}) + (؟) = ${total > 0 ? '+' + total : total}`;
-
-stages.push({
-title: 'مرحله اول: پیدا کردن عدد مجهول با قرینه کردن',
-rule: 'قانون: برای به‌دست آوردن مجهول در جمع، حاصل‌جمع را منهای عدد معلوم می‌کنیم (یا با قرینه آن جمع می‌کنیم).',
-math: `؟ = (${total}) − (${known})`
-});
-
-stages.push({
-title: 'مرحله دوم: تبدیل تفریق منفی به جمع و محاسبه',
-subSteps: [
-{ label: 'تبدیل به جمع:', math: `؟ = ${total} + ${oppKnown}` },
-{ label: 'حاصل نهایی:', math: `؟ = ${correctAns}` }
-]
-});
-
-tipText = 'نکته آموزشی: برای امتحان کردن جواب، عدد به‌دست‌آمده را به جای (؟) بگذارید تا ببینید تساوی برقرار می‌شود یا خیر.';
-} else if (q.type === 'HARD_UNKNOWN_MUL') {
-const { factor1, product } = q;
-eqText = `(${factor1}) × (؟) = ${product > 0 ? '+' + product : product}`;
-
-stages.push({
-title: 'مرحله اول: تبدیل ضرب مجهول به تقسیم',
-rule: 'قانون: برای پیدا کردن عامل مجهول در ضرب، حاصل‌ضرب را بر عامل معلوم تقسیم می‌کنیم.',
-math: `؟ = (${product}) ÷ (${factor1})`
-});
-
-stages.push({
-title: 'مرحله دوم: تعیین علامت و محاسبه خارج‌قسمت',
-subSteps: [
-{ label: 'تقسیم قدرمطلق‌ها:', math: `${Math.abs(product)} ÷ ${Math.abs(factor1)} = ${Math.abs(correctAns)}` },
-{ label: product * factor1 > 0 ? 'چون هم‌علامت هستند (+):' : 'چون ناهم‌علامت هستند (−):', math: `؟ = ${correctAns}` }
-]
-});
-
-tipText = 'نکته آموزشی: در ضرب و تقسیم اعداد صحیح، هم‌علامت‌ها جواب مثبت (+) و ناهم‌علامت‌ها جواب منفی (−) می‌دهند.';
-} else {
-const { num1, op, num2 } = q;
-const n1Str = fmtPlain(num1);
-const n2Str = fmtPlain(num2);
-eqText = `(${n1Str}) ${op} (${n2Str})`;
-
-if (op === '+') {
-const sameSign = (num1 >= 0 && num2 >= 0) || (num1 <= 0 && num2 <= 0);
-if (sameSign) {
-stages.push({
-title: 'مرحله اول: بررسی علامت دو عدد',
-rule: 'قانون: هنگام جمع دو عدد هم‌علامت، قدرمطلق‌ها را جمع کرده و علامت مشترک را می‌گذاریم.',
-math: `(${n1Str}) + (${n2Str})`
-});
-stages.push({
-title: 'مرحله دوم: جمع قدرمطلق‌ها و قرار دادن علامت مشترک',
-subSteps: [
-{ label: 'جمع عددها:', math: `${Math.abs(num1)} + ${Math.abs(num2)} = ${Math.abs(correctAns)}` },
-{ label: 'با علامت مشترک:', math: `${correctAns}` }
-]
-});
-tipText = 'نکته آموزشی: در جمع اعداد هم‌علامت، علامت تغییر نمی‌کند و اندازه‌ها با هم جمع می‌شوند.';
-} else {
-const big = Math.abs(num1) >= Math.abs(num2) ? num1 : num2;
-const small = Math.abs(num1) >= Math.abs(num2) ? num2 : num1;
-stages.push({
-title: 'مرحله اول: مقایسه قدرمطلق دو عدد ناهم‌علامت',
-rule: 'قانون: هنگام جمع دو عدد ناهم‌علامت، عدد کوچک‌تر را از بزرگ‌تر کم می‌کنیم و علامت عدد بزرگ‌تر را می‌گذاریم.',
-math: `(${n1Str}) + (${n2Str})`
-});
-stages.push({
-title: 'مرحله دوم: تفریق اندازه‌ها و تعیین علامت نهایی',
-subSteps: [
-{ label: 'تفریق قدرمطلق‌ها:', math: `${Math.abs(big)} − ${Math.abs(small)} = ${Math.abs(correctAns)}` },
-{ label: `علامت عدد بزرگ‌تر (${fmtPlain(big)}):`, math: `${correctAns}` }
-]
-});
-tipText = 'نکته آموزشی: در جمع دو عدد مثبت و منفی، همیشه عدد بزرگ‌تر (از نظر قدرمطلق) برنده علامت نهایی است.';
-}
-} else if (op === '-') {
-const opp2 = -num2;
-const opp2Str = fmtPlain(opp2);
-stages.push({
-title: num2 < 0 ? 'مرحله اول: تبدیل تفریق عدد منفی به جمع' : 'مرحله اول: تبدیل تفریق به جمع با قرینه',
-rule: num2 < 0
-? 'قانون: تفریق عدد منفی، برابر با جمع همان عدد مثبت است.'
-: 'قانون: تفریق هر عدد، برابر با جمع با قرینه آن عدد است.',
-math: `${num1} + (${opp2Str})`
-});
-stages.push({
-title: 'مرحله دوم: انجام محاسبه جمع اعداد صحیح',
-subSteps: [
-{ label: 'محاسبه نهایی:', math: `${num1} ${opp2 >= 0 ? '+ ' + opp2 : '− ' + Math.abs(opp2)} = ${correctAns}` }
-]
-});
-tipText = 'نکته آموزشی: در تفریق اعداد صحیح، عدد اول دست نمی‌خورد، علامت تفریق به جمع (+) تبدیل می‌شود و علامت عدد دوم قرینه می‌شود.';
-} else if (op === '×') {
-const sameSign = (num1 > 0 && num2 > 0) || (num1 < 0 && num2 < 0);
-stages.push({
-title: 'مرحله اول: ضرب قدرمطلق دو عدد',
-rule: 'قانون: ابتدا بدون در نظر گرفتن علامت‌ها، دو عدد را در هم ضرب می‌کنیم.',
-math: `${Math.abs(num1)} × ${Math.abs(num2)} = ${Math.abs(correctAns)}`
-});
-stages.push({
-title: 'مرحله دوم: تعیین علامت حاصل‌ضرب',
-subSteps: [
-{
-label: sameSign ? 'دو عدد هم‌علامت هستند (نتیجه مثبت +):' : 'دو عدد ناهم‌علامت هستند (نتیجه منفی −):',
-math: `(${n1Str}) × (${n2Str}) = ${correctAns}`
-}
-]
-});
-tipText = 'نکته آموزشی: در ضرب اعداد صحیح، هم‌علامت‌ها مثبت (+) و ناهم‌علامت‌ها منفی (−) می‌شوند.';
-} else if (op === '÷') {
-const sameSign = (num1 > 0 && num2 > 0) || (num1 < 0 && num2 < 0);
-stages.push({
-title: 'مرحله اول: تقسیم قدرمطلق دو عدد',
-rule: 'قانون: ابتدا قدرمطلق عدد اول را بر قدرمطلق عدد دوم تقسیم می‌کنیم.',
-math: `${Math.abs(num1)} ÷ ${Math.abs(num2)} = ${Math.abs(correctAns)}`
-});
-stages.push({
-title: 'مرحله دوم: تعیین علامت خارج‌قسمت',
-subSteps: [
-{
-label: sameSign ? 'دو عدد هم‌علامت هستند (نتیجه مثبت +):' : 'دو عدد ناهم‌علامت هستند (نتیجه منفی −):',
-math: `(${n1Str}) ÷ (${n2Str}) = ${correctAns}`
-}
-]
-});
-tipText = 'نکته آموزشی: قانون علامت‌ها در تقسیم دقیقاً مانند ضرب است: هم‌علامت‌ها مثبت (+) و ناهم‌علامت‌ها منفی (−).';
-}
-}
-
-return {
-opName: q.opName || 'روش حل',
-diceInfo,
-eqText,
-stages,
-finalText: `پاسخ نهایی: ${correctAns}`,
-tipText
-};
-}
-
-function renderSolutionPage(data) {
-if (!data) return;
-solOpBadge.textContent = data.opName;
-solEqBox.innerHTML = `
-  ${data.diceInfo ? `<div style="font-size:0.8rem;font-weight:600;color:#94a3b8;direction:rtl;margin-bottom:6px;">${data.diceInfo}</div>` : ''}
-  <div style="font-size:1.3rem;font-weight:900;direction:ltr;color:#fff;">${data.eqText}</div>
-`;
-
-solSteps.innerHTML = data.stages.map(st => {
-let html = `<div class="solution-step-card">`;
-html += `<div style="font-weight:900;color:#38bdf8;font-size:0.95rem;margin-bottom:4px;">${st.title}</div>`;
-if (st.rule) {
-html += `<div style="font-size:0.85rem;color:#cbd5e1;margin-bottom:8px;">${st.rule}</div>`;
-}
-if (st.math) {
-html += `<div style="direction:ltr;text-align:center;font-size:1.15rem;font-weight:800;color:#fff;background:rgba(15,23,42,0.85);padding:8px;border-radius:8px;margin:4px 0;">${st.math}</div>`;
-}
-if (st.subSteps && st.subSteps.length > 0) {
-st.subSteps.forEach(sub => {
-html += `<div style="font-size:0.85rem;color:#94a3b8;margin-top:8px;">${sub.label}</div>`;
-html += `<div style="direction:ltr;text-align:center;font-size:1.15rem;font-weight:800;color:#fff;background:rgba(15,23,42,0.85);padding:8px;border-radius:8px;margin-top:4px;">${sub.math}</div>`;
-});
-}
-html += `</div>`;
-return html;
-}).join('');
-
-solFinalBox.innerHTML = `
-  <div style="display:inline-block;background:rgba(16,185,129,0.22);border:1.5px solid #10b981;color:#6ee7b7;padding:6px 16px;border-radius:10px;font-size:1.05rem;font-weight:900;margin-bottom:${data.tipText ? '10px' : '0'};">${data.finalText}</div>
-  ${data.tipText ? `<div style="text-align:right;font-size:0.85rem;font-weight:600;color:#e2e8f0;line-height:1.7;border-top:1px solid rgba(16,185,129,0.25);padding-top:8px;"><strong>نکته آموزشی:</strong> ${data.tipText.replace(/^نکته آموزشی:\s*/, '')}</div>` : ''}
-`;
-}
-btnSolution.addEventListener('click', () => {
-if (!lastSolutionData) return;
-SFX.click();
-previousScreenBeforeSolution = screen2.classList.contains('active') ? 2 : 1;
-renderSolutionPage(lastSolutionData);
-switchScreen(3);
-});
-btnBackFromSolution.addEventListener('click', () => {
-SFX.click();
-if (pendingWrongMove) {
-const moveData = pendingWrongMove;
-pendingWrongMove = null;
-wrongActionsRow.classList.remove('visible');
-btnSolution.classList.remove('visible');
-goToBoardAndStartMove(moveData.isCorrect, moveData.stepMagnitude);
-} else {
-switchScreen(previousScreenBeforeSolution);
-}
-});
-// اجرای اولیه بازی: توزیع سپرهای مثبت، ساخت صفحه و قرارگیری قطعی هر دو مهره در خانه 0
-state.shieldCells = generatePositiveShieldCells(6);
-buildBoard();
-placePlayersAtZero();
-prepareNewTurn();
-})();
-</script>
-<div class="confetti-layer" id="confettiLayer"></div>
-</body>
-</html>
+? (state.gameMode === 'BOT' ? 'شما (مهره قرمز)' : 'بازیکن ۱ (مهره
